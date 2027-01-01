@@ -6,7 +6,7 @@ public extension Pigment {
     /// Used as a short-hand. If the hex 0x123 is provided, it is interpreted as 0x112233.
     init(
         hex3 hex: Int,
-        @Clamping(0 ... 1) alpha: Double = 1.0
+        @Clamping(0 ... 1) alpha: Double = 1.0,
     ) {
         let values = Self.hex3(hex: hex, alpha: alpha)
         red = values.red
@@ -18,7 +18,7 @@ public extension Pigment {
     /// Shorthand **0x0000** initializer similar to `init(hex3:alpha:)` where
     /// the last digit represent the alpha component.
     init(
-        hex4 hex: Int
+        hex4 hex: Int,
     ) {
         let values = Self.hex4(hex: hex)
         red = values.red
@@ -30,7 +30,7 @@ public extension Pigment {
     /// Initializes with a standard format hex representation of color in the form of **0x1E2C3D**.
     init(
         hex6 hex: Int,
-        @Clamping(0 ... 1) alpha: Double = 1.0
+        @Clamping(0 ... 1) alpha: Double = 1.0,
     ) {
         let values = Self.hex6(hex: hex, alpha: alpha)
         red = values.red
@@ -43,7 +43,7 @@ public extension Pigment {
     /// Extended form of `init(hex6:alpha:)` expecting **0x112233FF**, that uses the last
     /// bits for the alpha component.
     init(
-        hex8 hex: Int
+        hex8 hex: Int,
     ) {
         let values = Self.hex8(hex: hex)
         red = values.red
@@ -62,7 +62,7 @@ public extension Pigment {
     /// - Parameter alpha: The opacity value of the color object
     init(
         _ hex: Int,
-        alpha: Double? = nil
+        alpha: Double? = nil,
     ) {
         #if !os(watchOS)
         if hex > 0xFFFFFF {
@@ -99,7 +99,7 @@ public extension Pigment {
 extension Pigment {
     static func hex3(
         hex: Int,
-        @Clamping(0 ... 1) alpha: Double = 1.0
+        @Clamping(0 ... 1) alpha: Double = 1.0,
     ) -> (red: Double, green: Double, blue: Double, alpha: Double) {
         let red = Double(duplicateBits((hex & 0xF00) >> 8)) / 255.0
         let green = Double(duplicateBits((hex & 0x0F0) >> 4)) / 255.0
@@ -108,7 +108,7 @@ extension Pigment {
     }
 
     static func hex4(
-        hex: Int
+        hex: Int,
     ) -> (red: Double, green: Double, blue: Double, alpha: Double) {
         let red = Double(duplicateBits((hex & 0xF000) >> 12)) / 255.0
         let green = Double(duplicateBits((hex & 0x0F00) >> 8)) / 255.0
@@ -119,7 +119,7 @@ extension Pigment {
 
     static func hex6(
         hex: Int,
-        @Clamping(0 ... 1) alpha: Double = 1.0
+        @Clamping(0 ... 1) alpha: Double = 1.0,
     ) -> (red: Double, green: Double, blue: Double, alpha: Double) {
         let red = Double((hex & 0xFF0000) >> 16) / 255.0
         let green = Double((hex & 0x00FF00) >> 8) / 255.0
@@ -129,7 +129,7 @@ extension Pigment {
 
     #if !os(watchOS)
     static func hex8(
-        hex: Int
+        hex: Int,
     ) -> (red: Double, green: Double, blue: Double, alpha: Double) {
         let red = Double((hex & 0xFF00_0000) >> 24) / 255.0
         let green = Double((hex & 0x00FF_0000) >> 16) / 255.0

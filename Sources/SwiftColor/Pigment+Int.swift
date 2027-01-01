@@ -12,7 +12,7 @@ public extension Pigment {
         @Clamping(0 ... 255) red: Int,
         @Clamping(0 ... 255) green: Int = 0,
         @Clamping(0 ... 255) blue: Int = 0,
-        @Clamping(0.0 ... 1.0) alpha: Double = 1.0
+        @Clamping(0.0 ... 1.0) alpha: Double = 1.0,
     ) {
         self.red = Double(red) / 255.0
         self.green = Double(green) / 255.0
@@ -31,7 +31,7 @@ public extension Pigment {
         @Clamping(0 ... 255) green: Int,
         @Clamping(0 ... 255) blue: Int = 0,
         @Clamping(0 ... 255) red: Int = 0,
-        @Clamping(0.0 ... 1.0) alpha: Double = 1.0
+        @Clamping(0.0 ... 1.0) alpha: Double = 1.0,
     ) {
         self.red = Double(red) / 255.0
         self.green = Double(green) / 255.0
@@ -50,7 +50,7 @@ public extension Pigment {
         @Clamping(0 ... 255) blue: Int,
         @Clamping(0 ... 255) red: Int = 0,
         @Clamping(0 ... 255) green: Int = 0,
-        @Clamping(0.0 ... 1.0) alpha: Double = 1.0
+        @Clamping(0.0 ... 1.0) alpha: Double = 1.0,
     ) {
         self.red = Double(red) / 255.0
         self.green = Double(green) / 255.0
@@ -67,7 +67,7 @@ public extension Pigment {
     ///   - alpha: A value in the range of 0.0 to 1.0 representing the **alpha/opacity/transparency** percent.
     init(
         _ values: Int...,
-        @Clamping(0 ... 1) alpha: Double
+        @Clamping(0 ... 1) alpha: Double,
     ) {
         if values.count > 0 {
             red = Double(values[0]) / 255.0

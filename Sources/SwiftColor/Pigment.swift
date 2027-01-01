@@ -16,7 +16,7 @@ public struct Pigment: Sendable {
         @Clamping(0 ... 1) red: Double = 1.0,
         @Clamping(0 ... 1) green: Double = 1.0,
         @Clamping(0 ... 1) blue: Double = 1.0,
-        @Clamping(0 ... 1) alpha: Double = 1.0
+        @Clamping(0 ... 1) alpha: Double = 1.0,
     ) {
         self.red = red
         self.green = green
