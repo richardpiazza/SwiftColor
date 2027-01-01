@@ -460,7 +460,7 @@ public extension Pigment {
 
     init(
         _ name: Name,
-        @Clamping(0 ... 1) alpha: Double = 1.0
+        @Clamping(0 ... 1) alpha: Double = 1.0,
     ) {
         red = Double(name.rgb.red) / 255.0
         green = Double(name.rgb.green) / 255.0

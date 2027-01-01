@@ -12,7 +12,7 @@ public extension Pigment {
         red: Float,
         green: Float = 0.0,
         blue: Float = 0.0,
-        alpha: Float = 1.0
+        alpha: Float = 1.0,
     ) {
         self.red = Double(red)
         self.green = Double(green)
@@ -31,7 +31,7 @@ public extension Pigment {
         green: Float,
         blue: Float = 0.0,
         red: Float = 0.0,
-        alpha: Float = 1.0
+        alpha: Float = 1.0,
     ) {
         self.red = Double(red)
         self.green = Double(green)
@@ -50,7 +50,7 @@ public extension Pigment {
         blue: Float,
         red: Float = 0.0,
         green: Float = 0.0,
-        alpha: Float = 1.0
+        alpha: Float = 1.0,
     ) {
         self.red = Double(red)
         self.green = Double(green)
@@ -67,7 +67,7 @@ public extension Pigment {
     ///   - alpha: Amount of _opacity/transparency_ to apply.
     init(
         _ values: Float...,
-        alpha: Float
+        alpha: Float,
     ) {
         if values.count > 0 {
             red = Double(values[0].clamped(to: 0 ... 1))
